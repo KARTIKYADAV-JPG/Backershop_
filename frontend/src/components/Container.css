@@ -1,0 +1,129 @@
+.mainpage {
+  width: 100%;
+  overflow: hidden;
+}
+
+.container {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  background: rgba(36, 20, 10, 0.62);
+  overflow: hidden;
+   background-image: url(https://panamarbakery.com/public/Image/2021/8/bg-11.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+/* .container::after {
+  content: '';
+  height: 100%;
+  width: 100%;
+  background-image: url(https://panamarbakery.com/public/Image/2021/8/bg-11.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -2;
+} */
+
+.container::before {
+  content: '';
+  height: 100%;
+  width: 100%;
+  /* background: linear-gradient(
+    90deg,
+    rgba(42, 22, 10, 0.15),
+    rgba(42, 22, 10, 0.88)
+  ); */
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+.container .main {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0 8%;
+}
+
+.container .main .main1 {
+  min-height: 330px;
+  width: 520px;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 22px;
+  padding: 38px;
+  border-radius: 28px;
+  background: rgba(255, 248, 238, 0.13);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+}
+
+.container h2 {
+  /* color: #ffd08a; */
+  font-size: 22px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.container h1 {
+  font-size: 62px;
+  line-height: 1.08;
+  text-transform: capitalize;
+}
+
+.container p {
+  color: white;
+  font-size: 20px;
+}
+
+.container .btn1 {
+  background: linear-gradient(135deg, #e89b48, #b86b25);
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  height: 45px;
+  width: 155px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(232, 155, 72, 0.35);
+  transition: 0.3s;
+}
+
+.container .btn1:hover {
+  background: #3b2416;
+  transform: translateY(-4px);
+}
+
+@media (max-width: 768px) {
+  .container .main {
+    justify-content: center;
+    padding: 0 20px;
+  }
+
+  .container .main .main1 {
+    width: 100%;
+    align-items: center;
+    text-align: center;
+    padding: 28px;
+  }
+
+  .container h1 {
+    font-size: 42px;
+  }
+
+  .container h2 {
+    font-size: 17px;
+  }
+}

@@ -1,0 +1,170 @@
+.container9{
+    width: 100%;
+    background: #2b180d;
+    color: white;
+    padding-top: 70px;
+    margin-top: 80px;
+}
+
+/* MAIN */
+.main{
+    width: 90%;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    flex-wrap: wrap;
+    padding-bottom: 50px;
+}
+
+/* ALL BOX */
+.box,
+.box1,
+.box2,
+.box3{
+    flex: 1;
+    min-width: 220px;
+}
+
+/* HEADINGS */
+.box h3,
+.box1 h3,
+.box2 h3,
+.box3 h3{
+    font-size: 28px;
+    margin-bottom: 25px;
+    color: #ffb347;
+}
+
+/* TEXT */
+.box h5{
+    font-size: 15px;
+    line-height: 28px;
+    color: #ddd;
+    font-weight: 400;
+    margin-bottom: 30px;
+}
+
+.box1 p,
+.box2 p,
+.box3 p{
+    font-size: 15px;
+    margin-bottom: 14px;
+    color: #ddd;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.box1 p:hover,
+.box2 p:hover,
+.box3 p:hover{
+    color: #ffb347;
+    transform: translateX(5px);
+}
+
+/* ICON SECTION */
+.ic{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* ICON BOX */
+.icons,
+.icons1,
+.icons2,
+.icons3{
+    height: 45px;
+    width: 45px;
+    border-radius: 50%;
+    background: #ffb347;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.icons:hover,
+.icons1:hover,
+.icons2:hover,
+.icons3:hover{
+    background: white;
+    transform: translateY(-5px);
+}
+
+/* ICON */
+.vv{
+    font-size: 22px;
+    color: #2b180d;
+}
+
+/* COPYRIGHT */
+.footer-bottom{
+    width: 100%;
+    border-top: 1px solid rgba(255,255,255,.1);
+    padding: 20px 10px;
+    text-align: center;
+}
+
+.footer-bottom p{
+    font-size: 15px;
+    color: #ccc;
+    letter-spacing: 1px;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+
+    .main{
+        flex-direction: column;
+        gap: 50px;
+    }
+
+    .box,
+    .box1,
+    .box2,
+    .box3{
+        width: 100%;
+    }
+
+    .box h3,
+    .box1 h3,
+    .box2 h3,
+    .box3 h3{
+        font-size: 24px;
+    }
+}
+
+@media(max-width:500px){
+
+    .container9{
+        padding-top: 50px;
+    }
+
+    .main{
+        width: 92%;
+    }
+
+    .box h5{
+        font-size: 14px;
+        line-height: 25px;
+    }
+
+    .footer-bottom p{
+        font-size: 13px;
+    }
+
+    .icons,
+    .icons1,
+    .icons2,
+    .icons3{
+        height: 40px;
+        width: 40px;
+    }
+
+    .vv{
+        font-size: 18px;
+    }
+}
