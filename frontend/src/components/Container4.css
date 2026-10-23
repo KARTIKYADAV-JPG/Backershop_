@@ -1,1 +1,139 @@
-.container4{min-height:230px;width:100%;display:flex;justify-content:center;align-items:center;background:#fff8ef;padding:35px 20px}.container4 .main{min-height:155px;width:min(1150px,100%);background:linear-gradient(rgba(43,24,13,.65),rgba(43,24,13,.65)),url(https://i.pinimg.com/736x/75/49/b2/7549b2320c82363abc762bd54a709c0c.jpg);background-size:cover;background-position:center;color:white;display:flex;justify-content:center;align-items:center;text-align:center;border-radius:28px;box-shadow:0 18px 45px rgba(82,45,22,.18);padding:25px}.container4 h3{font-size:clamp(22px,4vw,36px);letter-spacing:2px}
+/* ========================================================
+   CONTAINER 4 (DELIVERY PROMO BANNER) STYLING
+   ======================================================== */
+
+.container4-banner {
+  width: 100%;
+  background: var(--color-cream);
+  padding: 30px 28px 50px;
+}
+
+.banner-card {
+  max-width: 1280px;
+  margin: 0 auto;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    135deg,
+    rgba(25, 13, 7, 0.94) 0%,
+    rgba(38, 19, 10, 0.9) 100%
+  ), url('../assets/images/footer-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(245, 176, 65, 0.3);
+  box-shadow: 0 20px 45px rgba(25, 13, 7, 0.35);
+  padding: 36px 45px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  position: relative;
+  overflow: hidden;
+}
+
+.banner-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(245, 176, 65, 0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.banner-left {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.banner-icon-badge {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(245, 176, 65, 0.15);
+  border: 1px solid rgba(245, 176, 65, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 20px rgba(245, 176, 65, 0.2);
+}
+
+.banner-icon {
+  font-size: 2.2rem;
+  color: var(--color-gold);
+}
+
+.banner-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(245, 176, 65, 0.2);
+  color: var(--color-gold);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  margin-bottom: 8px;
+}
+
+.tag-icon {
+  font-size: 0.7rem;
+}
+
+.banner-heading {
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  color: #fffaf3;
+  margin-bottom: 6px;
+  line-height: 1.25;
+}
+
+.banner-sub {
+  color: #e5d2c1;
+  font-size: 0.95rem;
+}
+
+.banner-cta {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  background: var(--color-primary-gradient);
+  color: #ffffff;
+  padding: 14px 30px;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  box-shadow: 0 10px 25px rgba(217, 119, 6, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.banner-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(217, 119, 6, 0.55);
+  filter: brightness(1.1);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .banner-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 30px 22px;
+  }
+
+  .banner-left {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .banner-cta {
+    width: 100%;
+    justify-content: center;
+  }
+}

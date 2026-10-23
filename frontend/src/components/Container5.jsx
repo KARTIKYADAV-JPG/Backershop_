@@ -1,50 +1,51 @@
 import React from 'react'
 import './Container5.css'
-import { FaTruck } from "react-icons/fa";
-import { FaDollarSign } from "react-icons/fa";
-import { FaHeadphonesAlt } from "react-icons/fa";
-import { MdOutlineMailOutline } from "react-icons/md";
+import { FaTruck, FaShieldAlt, FaHeadphonesAlt } from "react-icons/fa"
+import { MdCake } from "react-icons/md"
 
 function Container5() {
+  const features = [
+    {
+      icon: FaTruck,
+      title: 'Free Express Delivery',
+      desc: 'Warm & fresh to your door for orders over $60.',
+    },
+    {
+      icon: MdCake,
+      title: 'Baked Fresh Daily',
+      desc: 'Small batches prepared every dawn from scratch.',
+    },
+    {
+      icon: FaShieldAlt,
+      title: 'Quality Guarantee',
+      desc: 'Pure butter, natural flour & zero preservatives.',
+    },
+    {
+      icon: FaHeadphonesAlt,
+      title: 'Dedicated Support',
+      desc: 'Direct consultation for party and wedding orders.',
+    },
+  ]
+
   return (
-    <div className='container5'>
-      <div className='main'>
-        <div className='main2'>
-      <FaTruck />
+    <section className='container5-section'>
+      <div className='container5-grid'>
+        {features.map((feat, index) => {
+          const Icon = feat.icon
+          return (
+            <div className='feature-card' key={index}>
+              <div className='feature-icon-wrap'>
+                <Icon className='feature-icon' />
+              </div>
+              <div className='feature-info'>
+                <h4 className='feature-title'>{feat.title}</h4>
+                <p className='feature-desc'>{feat.desc}</p>
+              </div>
+            </div>
+          )
+        })}
       </div>
-      <div className='main3'>
-      <h4>Free Delivery</h4>
-      <p>Free shopping for over $150</p>
-      </div>
-      </div>
-      <div className='main'>
-        <div className='main2'>
-      <FaDollarSign />
-      </div>
-      <div className='main3'>
-      <h4>Return & refund</h4>
-      <p>Free shopping for over $150</p>
-      </div>
-      </div>
-      <div className='main'>
-        <div className='main2'>
-      <FaHeadphonesAlt />
-      </div>
-      <div className='main3'>
-      <h4>Quality Support</h4>
-      <p>Free shopping for over $150</p>
-      </div>
-      </div>
-      <div className='main'>
-        <div className='main2'>
-      <MdOutlineMailOutline />
-      </div>
-      <div className='main3'>
-      <h4>Join New</h4>
-      <p>Free shopping for over $150</p>
-      </div>
-      </div>
-    </div>
+    </section>
   )
 }
 

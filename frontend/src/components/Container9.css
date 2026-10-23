@@ -1,170 +1,215 @@
-.container9{
-    width: 100%;
-    background: #2b180d;
-    color: white;
-    padding-top: 70px;
-    margin-top: 80px;
+/* ========================================================
+   CONTAINER 9 (FOOTER) STYLING
+   ======================================================== */
+
+.footer-container {
+  width: 100%;
+  background: #140a05;
+  color: #fff9f3;
+  padding-top: 80px;
+  border-top: 1px solid rgba(245, 176, 65, 0.2);
+  position: relative;
 }
 
-/* MAIN */
-.main{
-    width: 90%;
-    margin: auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 40px;
-    flex-wrap: wrap;
-    padding-bottom: 50px;
+.footer-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--color-primary-gradient);
 }
 
-/* ALL BOX */
-.box,
-.box1,
-.box2,
-.box3{
-    flex: 1;
-    min-width: 220px;
+.footer-main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 28px 60px;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 45px;
 }
 
-/* HEADINGS */
-.box h3,
-.box1 h3,
-.box2 h3,
-.box3 h3{
-    font-size: 28px;
-    margin-bottom: 25px;
-    color: #ffb347;
+/* BRAND COLUMN */
+.footer-logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
 }
 
-/* TEXT */
-.box h5{
-    font-size: 15px;
-    line-height: 28px;
-    color: #ddd;
-    font-weight: 400;
-    margin-bottom: 30px;
+.footer-logo-img {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(245, 176, 65, 0.4));
 }
 
-.box1 p,
-.box2 p,
-.box3 p{
-    font-size: 15px;
-    margin-bottom: 14px;
-    color: #ddd;
-    cursor: pointer;
-    transition: .3s;
+.footer-brand-title h3 {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  color: #ffffff;
+  margin-bottom: 2px;
 }
 
-.box1 p:hover,
-.box2 p:hover,
-.box3 p:hover{
-    color: #ffb347;
-    transform: translateX(5px);
+.footer-brand-title span {
+  font-size: 0.72rem;
+  color: var(--color-gold);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 700;
 }
 
-/* ICON SECTION */
-.ic{
-    display: flex;
-    align-items: center;
-    gap: 15px;
+.footer-bio {
+  color: #cbbab0;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  margin-bottom: 26px;
 }
 
-/* ICON BOX */
-.icons,
-.icons1,
-.icons2,
-.icons3{
-    height: 45px;
-    width: 45px;
-    border-radius: 50%;
-    background: #ffb347;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-    transition: .3s;
+/* SOCIAL BUTTONS */
+.social-links {
+  display: flex;
+  gap: 12px;
 }
 
-.icons:hover,
-.icons1:hover,
-.icons2:hover,
-.icons3:hover{
-    background: white;
-    transform: translateY(-5px);
+.social-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(245, 176, 65, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f7e6d5;
+  font-size: 0.95rem;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
 }
 
-/* ICON */
-.vv{
-    font-size: 22px;
-    color: #2b180d;
+.social-btn:hover {
+  background: var(--color-primary-gradient);
+  color: #ffffff;
+  border-color: transparent;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(217, 119, 6, 0.4);
 }
 
-/* COPYRIGHT */
-.footer-bottom{
-    width: 100%;
-    border-top: 1px solid rgba(255,255,255,.1);
-    padding: 20px 10px;
-    text-align: center;
+/* FOOTER HEADINGS */
+.footer-heading {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  color: #ffffff;
+  margin-bottom: 22px;
+  position: relative;
+  display: inline-block;
 }
 
-.footer-bottom p{
-    font-size: 15px;
-    color: #ccc;
-    letter-spacing: 1px;
+.footer-heading::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 32px;
+  height: 2px;
+  background: var(--color-gold);
+  border-radius: var(--radius-full);
+}
+
+/* FOOTER NAV LINKS */
+.footer-nav {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-nav li a {
+  color: #cbbab0;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  display: inline-block;
+}
+
+.footer-nav li a:hover {
+  color: var(--color-gold);
+  transform: translateX(5px);
+}
+
+/* CONTACT LIST */
+.contact-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: #cbbab0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.contact-icon {
+  color: var(--color-gold);
+  font-size: 1rem;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+/* FOOTER BOTTOM */
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 24px 28px;
+  background: #0f0703;
+}
+
+.footer-bottom-content {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.footer-bottom p {
+  color: #a49185;
+  font-size: 0.88rem;
+}
+
+.made-with {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.heart-icon {
+  color: #ef4444;
+  font-size: 0.85rem;
 }
 
 /* RESPONSIVE */
-@media(max-width:900px){
-
-    .main{
-        flex-direction: column;
-        gap: 50px;
-    }
-
-    .box,
-    .box1,
-    .box2,
-    .box3{
-        width: 100%;
-    }
-
-    .box h3,
-    .box1 h3,
-    .box2 h3,
-    .box3 h3{
-        font-size: 24px;
-    }
+@media (max-width: 1024px) {
+  .footer-main {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-@media(max-width:500px){
+@media (max-width: 640px) {
+  .footer-main {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
 
-    .container9{
-        padding-top: 50px;
-    }
-
-    .main{
-        width: 92%;
-    }
-
-    .box h5{
-        font-size: 14px;
-        line-height: 25px;
-    }
-
-    .footer-bottom p{
-        font-size: 13px;
-    }
-
-    .icons,
-    .icons1,
-    .icons2,
-    .icons3{
-        height: 40px;
-        width: 40px;
-    }
-
-    .vv{
-        font-size: 18px;
-    }
+  .footer-bottom-content {
+    flex-direction: column;
+    text-align: center;
+  }
 }

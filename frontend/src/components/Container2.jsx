@@ -1,74 +1,96 @@
 import React from 'react'
 import './Container2.css'
-import { MdOutlineCake } from "react-icons/md";
-import { LiaCookieSolid } from "react-icons/lia";
-import { GiCupcake } from "react-icons/gi";
-import { GiDonut } from "react-icons/gi";
-import { GiSandwich } from "react-icons/gi";
-import { TbCakeRoll } from "react-icons/tb";
+import { MdOutlineCake } from "react-icons/md"
+import { LiaCookieSolid } from "react-icons/lia"
+import { GiCupcake, GiDonut, GiSandwich } from "react-icons/gi"
+import { TbCakeRoll } from "react-icons/tb"
+import { Link } from 'react-router-dom'
+import { FaArrowRight } from 'react-icons/fa'
+
+import promoCake from '../assets/images/bake8.jpg'
+import promoBread from '../assets/images/bake1.jpg'
+import promoDonuts from '../assets/images/bake6.jpg'
 
 function Container2() {
+  const categories = [
+    { icon: MdOutlineCake, label: 'Cakes', tag: 'Artisan' },
+    { icon: LiaCookieSolid, label: 'Cookies', tag: 'Handmade' },
+    { icon: GiCupcake, label: 'Cupcakes', tag: 'Sweet' },
+    { icon: GiDonut, label: 'Donuts', tag: 'Glazed' },
+    { icon: GiSandwich, label: 'Breads', tag: 'Sourdough' },
+    { icon: TbCakeRoll, label: 'Rolls', tag: 'Special' },
+  ]
+
+  const promoCards = [
+    {
+      img: promoBread,
+      badge: 'Artisan Oven',
+      title: 'Freshly Baked Breads',
+      desc: '100% natural wild yeast, slow-fermented for 24 hours.',
+    },
+    {
+      img: promoCake,
+      badge: 'Chef Specials',
+      title: 'Decadent Custom Cakes',
+      desc: 'Layers of moist sponge, rich ganache & berry toppings.',
+    },
+    {
+      img: promoDonuts,
+      badge: 'Morning Delights',
+      title: 'Handcrafted Donuts & Buns',
+      desc: 'Fluffy golden dough dipped in rich dark chocolate glaze.',
+    },
+  ]
+
   return (
-    <div className='container2'>
-        <div className='main2'>
-      <div className='bicon'>
-      <MdOutlineCake className='aa' />
-      <h4>Cake</h4>
-      </div>
-      <div className='bicon'>
-      <LiaCookieSolid className='aa'/>
-      <h4>Cookie</h4>
-      </div>
-      <div className='bicon'>
-      <GiCupcake className='aa'/>
-      <h4>Cupcake</h4>
-      </div>
-      <div className='bicon'>
-      <GiDonut className='aa'/>
-      <h4>Donut</h4>
-      </div>
-      <div className='bicon'>
-      <GiSandwich className='aa'/>
-      <h4>Sandwich</h4>
-         </div>
-      <div className='bicon'>
-      <TbCakeRoll className='aa'/>
-      <h4>CakeRoll</h4>
-         </div>
-      </div>
-    <div className='main3'>
-        <div className='card'>
-          <div className='card1'>
-            <img src='https://i.pinimg.com/736x/e5/3f/fc/e53ffccc9c6bcfe10ee6b5027b788193.jpg'/>
-            </div>
-            <div className='card2'>
-            <p><b>Food Shop</b></p>
-            <p>Fresh bread backer Shop</p>
-            <button>Shop Now</button>
-            </div>
+    <section className='container2-section'>
+      <div className='container2-wrapper'>
+        {/* SECTION HEADER */}
+        <div className='section-header'>
+          <span className='section-tag'>Artisan Categories</span>
+          <h2 className='section-title'>Explore Fresh Bakery Creations</h2>
+          <p className='section-subtitle'>
+            Choose from freshly baked breads, delicate pastries, gourmet cakes, and delicious cookies.
+          </p>
         </div>
-        <div className='card'>
-          <div className='card1'>
-            <img src='https://images.rawpixel.com/image_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI0LTAyL2FuZ3VzdGVvd19maWxtX3Bob3RvX29mX2FfYmFndWV0dGVfX3dhbGxwYXBlcl9waG90b2dyYXBoeV9maWxtX18zMGNmOTU5My00MmNiLTRmOTktOTUyNC0zY2IwOTkxZmNkODBfMS5qcGc.jpg'/>
-            </div>
-            <div className='card2'>
-            <p><b>Food Shop</b></p>
-            <p>100% fresh & hand made</p>
-            <button>Shop Now</button>
-            </div>
+
+        {/* CATEGORY ICON PILLS */}
+        <div className='category-grid'>
+          {categories.map((cat, index) => {
+            const Icon = cat.icon
+            return (
+              <Link to='/shop' key={index} className='category-card'>
+                <div className='cat-icon-wrap'>
+                  <Icon className='cat-icon' />
+                </div>
+                <h4 className='cat-name'>{cat.label}</h4>
+                <span className='cat-tag'>{cat.tag}</span>
+              </Link>
+            )
+          })}
         </div>
-        <div className='card'>
-          <div className='card1'>
-            <img src='https://images.rawpixel.com/image_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI0LTAyL2FuZ3VzdGVvd19maWxtX3Bob3RvX29mX2FfYmFndWV0dGVfX3dhbGxwYXBlcl9waG90b2dyYXBoeV9maWxtX18zMGNmOTU5My00MmNiLTRmOTktOTUyNC0zY2IwOTkxZmNkODBfMS5qcGc.jpg'/>
+
+        {/* PROMO FEATURED CARDS */}
+        <div className='promo-cards-grid'>
+          {promoCards.map((card, idx) => (
+            <div key={idx} className='promo-card'>
+              <div className='promo-img-wrap'>
+                <img src={card.img} alt={card.title} className='promo-img' />
+                <span className='promo-badge'>{card.badge}</span>
+              </div>
+              <div className='promo-body'>
+                <h3 className='promo-title'>{card.title}</h3>
+                <p className='promo-desc'>{card.desc}</p>
+                <Link to='/shop' className='promo-btn'>
+                  <span>Order Now</span>
+                  <FaArrowRight className='promo-arrow' />
+                </Link>
+              </div>
             </div>
-            <div className='card2'>
-            <p><b>Food shop</b></p>
-            <p>Bread & sweet backer skop</p>
-            <button>Shop Now</button>
-            </div>
+          ))}
         </div>
-    </div>
-    </div>
+      </div>
+    </section>
   )
 }
 

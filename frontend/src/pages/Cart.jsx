@@ -3,92 +3,184 @@ import Nav from '../components/Nav'
 import Container9 from '../components/Container9'
 import './Cart.css'
 import { Link } from 'react-router-dom'
+import { FaTrash, FaShoppingBag, FaArrowLeft, FaShieldAlt, FaTruck } from 'react-icons/fa'
 
 function Cart() {
   const [cart, setCart] = useState([])
 
-  useEffect(()=>{
-    setCart(JSON.parse(localStorage.getItem('bakery_cart') || '[]'))
+  const loadCart = () => {
+    try {
+      setCart(JSON.parse(localStorage.getItem('bakery_cart') || '[]'))
+    } catch {
+      setCart([])
+    }
+  }
+
+  useEffect(() => {
+    loadCart()
+    window.addEventListener('storage', loadCart)
+    return () => window.removeEventListener('storage', loadCart)
   }, [])
 
-  function saveCart(newCart){
+  function saveCart(newCart) {
     setCart(newCart)
     localStorage.setItem('bakery_cart', JSON.stringify(newCart))
+    window.dispatchEvent(new Event('storage'))
+    window.dispatchEvent(new Event('cart-updated'))
   }
 
-  function increase(id){
-    saveCart(cart.map((item)=> item.id === id ? {...item, qty:item.qty + 1} : item))
+  function increase(id) {
+    saveCart(cart.map((item) => (item.id === id ? { ...item, qty: item.qty + 1 } : item)))
   }
 
-  function decrease(id){
-    saveCart(cart.map((item)=> item.id === id ? {...item, qty:item.qty - 1} : item).filter((item)=> item.qty > 0))
+  function decrease(id) {
+    saveCart(
+      cart
+        .map((item) => (item.id === id ? { ...item, qty: item.qty - 1 } : item))
+        .filter((item) => item.qty > 0)
+    )
   }
 
-  function removeItem(id){
-    saveCart(cart.filter((item)=> item.id !== id))
+  function removeItem(id) {
+    saveCart(cart.filter((item) => item.id !== id))
   }
 
-  function clearCart(){
-    saveCart([])
+  function clearCart() {
+    if (window.confirm('Are you sure you want to clear your shopping cart?')) {
+      saveCart([])
+    }
   }
 
-  const total = cart.reduce((sum,item)=> sum + (item.amount * item.qty), 0)
+  const subtotal = cart.reduce((sum, item) => sum + (item.amount * item.qty), 0)
+  const isFreeDelivery = subtotal >= 60 || subtotal === 0
+  const deliveryFee = isFreeDelivery ? 0 : 5.0
+  const grandTotal = subtotal + deliveryFee
 
   return (
-    <div>
-      <Nav/>
-      <main className='cart-page'>
-        <section className='cart-hero'>
-          <span>Your Bakery Basket</span>
-          <h1>Shopping Cart</h1>
-          <p>Check your handmade bakery items before placing the order.</p>
+    <div className='cart-page-wrap'>
+      <Nav />
+      <main className='cart-page-main'>
+        {/* HERO */}
+        <section className='cart-hero-header'>
+          <span className='cart-eyebrow'>Your Sweet Basket</span>
+          <h1 className='cart-heading'>Shopping Cart</h1>
+          <p className='cart-sub'>Review your freshly selected artisan bakery treats before checkout.</p>
         </section>
 
         {cart.length === 0 ? (
-          <section className='empty-cart'>
-            <h2>Your cart is empty</h2>
-            <p>Add fresh cakes, breads and cookies from shop.</p>
-            <Link to='/shop'>Go to Shop</Link>
+          <section className='empty-cart-card'>
+            <div className='empty-icon-wrap'>
+              <FaShoppingBag className='empty-icon' />
+            </div>
+            <h2>Your bakery basket is empty</h2>
+            <p>You haven't added any fresh sourdough, cakes, or cookies yet.</p>
+            <Link to='/shop' className='btn-back-shop'>
+              <FaArrowLeft /> <span>Explore Our Bakery</span>
+            </Link>
           </section>
         ) : (
-          <section className='cart-wrap'>
-            <div className='cart-list'>
-              {cart.map((item)=>(
-                <article className='cart-item' key={item.id}>
-                  <img src={item.img} alt={item.name}/>
-                  <div className='cart-info'>
-                    <span>{item.category}</span>
-                    <h3>{item.name}</h3>
-                    <p>{item.price}</p>
-                    <div className='qty-box'>
-                      <button onClick={()=>decrease(item.id)}>-</button>
-                      <b>{item.qty}</b>
-                      <button onClick={()=>increase(item.id)}>+</button>
+          <section className='cart-grid-container'>
+            {/* CART ITEMS LIST */}
+            <div className='cart-items-column'>
+              <div className='cart-column-header'>
+                <h3>Bakery Items ({cart.reduce((t, i) => t + i.qty, 0)})</h3>
+                <button onClick={clearCart} className='clear-all-btn'>
+                  <FaTrash className='trash-icon' /> <span>Clear Cart</span>
+                </button>
+              </div>
+
+              <div className='cart-cards-list'>
+                {cart.map((item) => (
+                  <article className='cart-item-card' key={item.id}>
+                    <img src={item.img} alt={item.name} className='cart-item-img' />
+                    <div className='cart-item-details'>
+                      <span className='cart-item-cat'>{item.category}</span>
+                      <h4 className='cart-item-name'>{item.name}</h4>
+                      <p className='cart-item-unit-price'>{item.price} each</p>
+
+                      <div className='cart-qty-stepper'>
+                        <button onClick={() => decrease(item.id)} aria-label='Decrease quantity'>
+                          -
+                        </button>
+                        <span className='qty-value'>{item.qty}</span>
+                        <button onClick={() => increase(item.id)} aria-label='Increase quantity'>
+                          +
+                        </button>
+                      </div>
                     </div>
-                  </div>
-                  <div className='cart-price'>
-                    <h4>${(item.amount * item.qty).toFixed(2)}</h4>
-                    <button onClick={()=>removeItem(item.id)}>Remove</button>
-                  </div>
-                </article>
-              ))}
+
+                    <div className='cart-item-price-col'>
+                      <span className='item-total-price'>
+                        ${(item.amount * item.qty).toFixed(2)}
+                      </span>
+                      <button
+                        onClick={() => removeItem(item.id)}
+                        className='remove-item-btn'
+                        aria-label={`Remove ${item.name} from cart`}
+                      >
+                        <FaTrash /> <span>Remove</span>
+                      </button>
+                    </div>
+                  </article>
+                ))}
+              </div>
+
+              <div className='cart-delivery-alert'>
+                <FaTruck className='truck-icon' />
+                <span>
+                  {isFreeDelivery
+                    ? '🎉 You unlocked FREE delivery on this order!'
+                    : `Add $${(60 - subtotal).toFixed(2)} more of fresh treats to get FREE delivery!`}
+                </span>
+              </div>
             </div>
 
-            <aside className='cart-summary'>
-              <h2>Order Summary</h2>
-              <div><span>Items</span><b>{cart.reduce((t,i)=>t+i.qty,0)}</b></div>
-              <div><span>Subtotal</span><b>${total.toFixed(2)}</b></div>
-              <div><span>Delivery</span><b>{total > 60 ? 'Free' : '$5.00'}</b></div>
-              <hr />
-              <div className='grand-total'><span>Total</span><b>${(total + (total > 60 ? 0 : 5)).toFixed(2)}</b></div>
-              <button className='checkout-btn'>Checkout</button>
-              <button className='clear-btn' onClick={clearCart}>Clear Cart</button>
+            {/* SUMMARY ASIDE */}
+            <aside className='cart-summary-column'>
+              <div className='summary-card'>
+                <h3 className='summary-title'>Order Summary</h3>
+
+                <div className='summary-row'>
+                  <span>Items Subtotal</span>
+                  <strong>${subtotal.toFixed(2)}</strong>
+                </div>
+
+                <div className='summary-row'>
+                  <span>Estimated Delivery</span>
+                  <strong>{isFreeDelivery ? <span className='free-badge'>FREE</span> : '$5.00'}</strong>
+                </div>
+
+                <div className='summary-row'>
+                  <span>Packaging & Fresh Seal</span>
+                  <strong className='free-badge'>FREE</strong>
+                </div>
+
+                <div className='summary-divider'></div>
+
+                <div className='summary-row grand-total-row'>
+                  <span>Total Amount</span>
+                  <span className='grand-total-amount'>${grandTotal.toFixed(2)}</span>
+                </div>
+
+                <button
+                  className='checkout-cta-btn'
+                  onClick={() => alert('Checkout demo successful! Order placed with love ❤️')}
+                >
+                  Proceed to Checkout
+                </button>
+
+                <div className='trust-guarantee'>
+                  <FaShieldAlt className='shield-icon' />
+                  <span>Secure 256-bit encrypted checkout</span>
+                </div>
+              </div>
             </aside>
           </section>
         )}
       </main>
-      <Container9/>
+      <Container9 />
     </div>
   )
 }
+
 export default Cart
